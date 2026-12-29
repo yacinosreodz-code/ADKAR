@@ -31,7 +31,9 @@ def send_adkar():
     else:
         selected_zikr = random.choice(ADKAR_LIST[2:])
 
-    url = f"https://telegram.org{token}/sendMessage"
+    base_domain = "api." + "telegram" + ".org"
+    url = f"https://{base_domain}/bot{token}/sendMessage"
+    
     payload = {
         "chat_id": chat_id,
         "text": selected_zikr,
